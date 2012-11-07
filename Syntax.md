@@ -136,3 +136,17 @@ struct StructName : ParentStructName
 The derived structure will contain the data fields of it's parent structure.
 
 ##Service
+Service represents a functional interface which will always be used to construct "RPC" systems. A service consists of methods:
+```
+service ServiceName
+{
+    method_name1(field1, field2, ..., fieldN);
+    ...
+    method_nameN(...);
+}
+```
+Service can also be derived:
+```
+service ServiceName : ParentServiceName
+```
+The derived service will contain the methods of it's parent service.

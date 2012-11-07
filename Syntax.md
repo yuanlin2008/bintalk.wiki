@@ -19,8 +19,7 @@ A definition should be:
 * Service definition
 
 
-##Data Types
-###Basic Data Types
+##Basic Data Types
 **bintalk** use a set of basic data types to describe structured data. Each basic type can be translated to a type of a specific language.  
 
 <table>
@@ -80,16 +79,60 @@ A definition should be:
       <td>binary</td>
       <td>uint8 array</td>
    </tr>
-   <tr>
-      <td></td>
-   </tr>
 </table>
 
-###Use Defined Data Types
-####Enumeration
-####Structure
+The size of dynamic types(string, binary) can be limited by appending "(integer)".  
+```
+string(32)
+```
+This means that this string type can contain characters up to 32.
+##Enumeration
+Enumeration can be used to set up collections of named integer constants. It is similar to c++ "enum". The difference is that you can not set the value of an item manually and the number of the items in an enumeration can not exceeds 256.  
+The definition of a enumeration type should be:  
+```
+enum EnumName
+{
+    enum_item0,
+    enum_item1,
+    ...
+    enum_itemN,
+}
+```
+##Data Field  
+```
+data_type field_name
+```
+"data_type" can be any of the basic data types, or the user defined data types(enum, struct).  
+for example:
+```
+int32 f1
+```
+If you want to represent an array of a specific type, you can append "[]" to the end of the "data_type".  
+for example:
+```
+int32[] f_array
+```
+You can also limit the size of the array by filling a integer value:  
+```
+int32[8] f_array
+```
+This means that f_array field can contain at most 8 int32 values.  
 
-##Definitions
-###Enumeration
-###Struct
-###Service
+##Structure
+Structure can be used to describe a user defined data type which consist of other data types. It is similar to c++ "struct".  
+The definition of a structure type should be:  
+```
+struct StructName
+{
+    data_field1;
+    ...
+    data_fieldN;
+}
+```
+A structure can be derived from other structure:  
+```
+struct StructName : ParentStructName
+```
+The derived structure will contain the data fields of it's parent structure.
+
+##Service

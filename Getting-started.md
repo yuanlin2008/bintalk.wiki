@@ -67,3 +67,64 @@ int main(int argc, char* argv[])
     return 0;
 }
 ```
+
+##Service Example
+Write another btk file named "service.btk" like this:
+```
+#import example.btk
+service UserService
+{
+    createUser(User user);
+    deleteUser(uint64 id);
+}
+```
+Then you can compile "service.btk" file with bintalk to generate code in C++:
+```
+bintalk -g cpp service.btk
+```
+"service.h" and "service.cpp" will be generated. Then you can use that code like this:
+```cpp
+#include "service.h"
+#include <cstring>
+class BinaryData : 
+    public bintalk::BinaryReader,
+    public bintalk::BinaryWriter
+{
+    ...
+};
+class Stub : public UserServiceStub
+{
+public:
+    Stub(BinaryData* b):b_(b){}
+    virtual bintalk::BinaryWriter* methodBegin() { return b_; }
+    virtual void methodEnd() {}
+};
+class Proxy : public UserServiceProxy
+{
+public:
+    virtual bool createUser(User& user) { return true; }
+    virtual bool deleteUser(bintalk::UINT64 id) { return true; }
+};
+int main(int argc, char* argv[])
+{
+    User user1;
+    user1.id = 999;
+    user1.name = "user";
+    Address addr;
+    addr.city = "Beijing";
+    addr.street = "Jie";
+    user1.addresses.push_back(addr);
+
+    char data[256];
+    BinaryData bin(data);
+
+    Stub stub(&bin);
+    stub.createUser(user1);
+    bin.reset();
+
+    Proxy proxy;
+    // Proxy::createUser is invoked here.
+    UserServiceDispatcher::dispatch(&bin, &proxy);
+    return 0;
+}
+```

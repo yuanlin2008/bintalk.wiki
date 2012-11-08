@@ -21,29 +21,8 @@ bintalk -g cpp example.btk
 "example.h" and "example.cpp" will be generated. Then you can use that code like this:
 ```cpp
 #include "example.h"
-#include <cstring>
-class BinaryData : 
-    public bintalk::BinaryReader,
-    public bintalk::BinaryWriter
-{
-public:
-    BinaryData(char* p):bin_(p), ptr_(0){}
-    void reset() { ptr_ = 0; }
-    virtual bool read(void* data, size_t len)
-    {
-        memcpy(bin_ + ptr_, data, len);
-        ptr_ += len;
-        return true;
-    }
-    virtual void write(const void* data, size_t len)
-    {
-        memcpy(data, bin_ + ptr_, len);
-        ptr_ += len;
-    }
-private:
-    char* bin_;
-    int ptr_;
-};
+#include "bintalk/MemoryReader.h"
+#include "bintalk/MemoryWriter.h"
 
 int main(int argc, char* argv[])
 {
@@ -55,13 +34,13 @@ int main(int argc, char* argv[])
     addr.street = "Jie";
     user1.addresses.push_back(addr);
 
-    char data[256];
-    BinaryData bin(data);
-    user1.serialize(&bin);
-    bin.reset();
+    bintalk::BINARY data;
+    bintalk::MemoryWriter w(&data);
+    user1.serialize(&w);
 
     User user2;
-    user2.deserialize(&bin);
+    bintalk::MemoryReader r(&data);
+    user2.deserialize(&r);
     // user2 now has the same data as user1.
 
     return 0;
@@ -85,19 +64,14 @@ bintalk -g cpp service.btk
 "service.h" and "service.cpp" will be generated. Then you can use that code like this:
 ```cpp
 #include "service.h"
-#include <cstring>
-class BinaryData : 
-    public bintalk::BinaryReader,
-    public bintalk::BinaryWriter
-{
-    ...
-};
+...
 class Stub : public UserServiceStub
 {
 public:
-    Stub(BinaryData* b):b_(b){}
-    virtual bintalk::BinaryWriter* methodBegin() { return b_; }
+    Stub(bintalk::BinaryWriter* w):w_(w){}
+    virtual bintalk::BinaryWriter* methodBegin() { return w_; }
     virtual void methodEnd() {}
+    bintalk::BinaryWriter* w_;
 };
 class Proxy : public UserServiceProxy
 {
@@ -115,16 +89,16 @@ int main(int argc, char* argv[])
     addr.street = "Jie";
     user1.addresses.push_back(addr);
 
-    char data[256];
-    BinaryData bin(data);
+    bintalk::BINARY data;
+    bintalk::MemoryWriter w(&data);
 
-    Stub stub(&bin);
+    Stub stub(&w);
     stub.createUser(user1);
-    bin.reset();
 
+    bintalk::MemoryReader r(&data);
     Proxy proxy;
     // Proxy::createUser is invoked here.
-    UserServiceDispatcher::dispatch(&bin, &proxy);
+    UserServiceDispatcher::dispatch(&r, &proxy);
     return 0;
 }
 ```

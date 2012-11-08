@@ -8,13 +8,13 @@
 ```
 mkdir build
 cd build
-cmake YOUR_BINTALK_DIR/compiler/src
+cmake YOUR_BINTALK_DIR
 make
 make install
 ```
 ###Windows
 * run cmake-gui tool
-* specify the source directory to YOUR_BINTALK_DIR/compiler/src
+* specify the source directory to YOUR_BINTALK_DIR
 * specify your build directory
 * configure
 * generate

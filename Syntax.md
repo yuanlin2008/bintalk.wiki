@@ -136,7 +136,7 @@ struct StructName : ParentStructName
 The derived structure will contain the data fields of it's parent structure.
 
 ##Service
-Service represents a functional interface which will always be used to construct "RPC" systems. A service consists of methods:
+Service represents a functional interface which will always be used to construct "RPC" systems. A service consists of methods with parameters. Strictly speaking, service is not a general "RPC" interface. Methods only have parameters, but no return value. It is just a data passing interface.
 ```
 service ServiceName
 {

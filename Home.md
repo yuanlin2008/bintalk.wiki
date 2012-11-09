@@ -10,7 +10,7 @@ Unlike other systems(JSON, XML, ProtocolBuffers...), **bintalk** is a very small
 * [[Getting Started]]
 * [[Building]]
 * [[Syntax]]
-* [[C++ Guide]]
+* [[Cpp Guide]]
 * [[C# Guide]]
 * [[Python Guide]]
 * [[Erlang Guide]]

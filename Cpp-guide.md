@@ -70,9 +70,6 @@ For a specified "Name.btk" file, a "Name.h" and a "Name.cpp" file will be genera
       <td>T[]</td>
       <td>std::vector<T></td>
    </tr>
-   <tr>
-      <td></td>
-   </tr>
 </table>
 ##Enumeration
 A btk enumeration definition will be converted to a corresponding c++ enumeration definition.

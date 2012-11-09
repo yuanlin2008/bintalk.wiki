@@ -18,6 +18,7 @@ make install
 * specify your build directory
 * configure
 * generate
+
 If no error reported, you will get the visual studio solution files in your building directory.
 
 ##Running

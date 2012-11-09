@@ -3,7 +3,7 @@
 * gnu flex & bison(On Windows, you can use [GnuWin32](http://gnuwin32.sourceforge.net/))
 
 ##Building
-**bintalk** uses cmake as its building system to generate makefile or project file you needed to use in your platform.
+**bintalk** uses cmake as its building system to generate makefile or project file you needed to use in your platform. The output of building would be a compiler named "bintalk" and a c++ runtime library named "bintalk_cpp".
 ###Unix
 ```
 mkdir build

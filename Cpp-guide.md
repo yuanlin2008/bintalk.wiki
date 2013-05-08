@@ -1,4 +1,4 @@
-##Files
+##Generated Files
 For a specified "Name.btk" file, a "Name.h" and a "Name.cpp" file will be generated. You can use definitions in "Name.btk" by include "Name.h".
 ##Types
 <table>
